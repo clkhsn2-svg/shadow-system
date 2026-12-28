@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b1b">
+<meta name="description" content="SHADOW SYSTEM - Kişisel gelişim ve görev RPG sistemi">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SHADOW SYSTEM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" class="intro">
+  <div class="intro-mark">S</div><div class="intro-title">SHADOW SYSTEM</div>
+  <div class="intro-sub">SİSTEM BAŞLATILDI · TEKRAR HOŞ GELDİN, AVCI</div>
+  <button id="enterBtn" class="primary">SİSTEME GİR</button>
+</div>
+<div class="app-shell" id="appShell" hidden>
+<header class="topbar">
+  <div><div class="eyebrow">GÖLGE AVCISI / KİŞİSEL PANEL</div><div class="brand">SHADOW<span> SYSTEM</span></div></div>
+  <div class="top-level"><span>AVCI SEVİYESİ</span><b id="levelTop">01</b></div>
+</header>
+<main>
+<section class="hero-grid">
+  <div class="hunter-card panel">
+    <div class="hero-glow"></div><div class="hunter">
+      <div class="aura"></div><div class="head"></div><div class="torso"></div><div class="coat left"></div><div class="coat right"></div><div class="arm arm-left"></div><div class="arm arm-right"></div>
+    </div>
+    <div class="hunter-caption"><span class="live-dot"></span> GÖLGE AVCISI <b id="rankLabel">YENİ UYANIŞ</b></div>
+  </div>
+  <div class="system-panel panel">
+    <div class="panel-kicker">◈ SİSTEM DURUMU</div><h1 id="greeting">Hoş geldin, Avcı.</h1>
+    <p class="muted">Bugünkü gelişimin burada kaydediliyor.</p>
+    <div class="level-line"><span>SEVİYE <b id="level">1</b></span><span id="xpText">0 / 100 XP</span></div>
+    <div class="xp-track"><i id="xpBar"></i></div>
+    <div class="stat-row"><div><small>GÖLGE COİN</small><b id="coins">0</b></div><div><small>TAMAMLANAN</small><b id="doneCount">0</b></div><div><small>ZİNDAN</small><b id="dungeonCount">0</b></div></div>
+    <div class="system-message" id="systemMessage">[ SİSTEM ] İlk görevini tamamlayarak gelişimini başlat.</div>
+  </div>
+</section>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-page="home">ANA EKRAN</button><button class="tab" data-page="dungeons">ZİNDANLAR</button><button class="tab" data-page="inventory">ENVANTER</button><button class="tab" data-page="skills">YETENEKLER</button><button class="tab" data-page="shadows">GÖLGELER</button><button class="tab" data-page="stats">İSTATİSTİK</button><button class="tab" data-page="settings">AYARLAR</button>
+</nav>
+<section class="page active" id="page-home">
+  <div class="section-head"><div><div class="eyebrow">GÜNLÜK PROTOKOL</div><h2>Bugünün Görevleri</h2></div><button class="outline" id="addTaskBtn">＋ GÖREV EKLE</button></div>
+  <div class="task-layout"><div class="panel task-panel"><div class="filter-row"><span class="muted">Gelişim kategorileri</span><select id="taskFilter"><option value="all">Tüm kategoriler</option><option>Eğitim</option><option>Fiziksel Gelişim</option><option>Kişisel Bakım</option><option>Disiplin</option><option>Zihinsel Denge</option><option>Hobi ve Dinlenme</option></select></div><div id="tasks"></div></div>
+  <aside class="panel side-panel"><div class="panel-kicker">KATEGORİ GELİŞİMİ</div><div id="categoryProgress"></div><div class="tip">Dinlenmek de gelişimin bir parçasıdır. Bugün kendine uygun tempoyu seç.</div></aside></div>
+</section>
+<section class="page" id="page-dungeons"><div class="section-head"><div><div class="eyebrow">HEDEF YOLCULUĞU</div><h2>Zindanlar</h2></div><button class="outline" id="addDungeonBtn">＋ ZİNDAN OLUŞTUR</button></div><div id="dungeons" class="cards-grid"></div></section>
+<section class="page" id="page-inventory"><div class="section-head"><div><div class="eyebrow">KAZANIMLAR</div><h2>Envanter</h2></div><span class="muted">Kozmetik koleksiyonu</span></div><div id="inventory" class="cards-grid"></div></section>
+<section class="page" id="page-skills"><div class="section-head"><div><div class="eyebrow">AVCI GELİŞİMİ</div><h2>Yetenek Ağacı</h2></div></div><div id="skills" class="cards-grid"></div></section>
+<section class="page" id="page-shadows"><div class="section-head"><div><div class="eyebrow">YOLDAŞLAR</div><h2>Gölge Koleksiyonu</h2></div></div><div id="shadows" class="cards-grid"></div></section>
+<section class="page" id="page-stats"><div class="section-head"><div><div class="eyebrow">İLERLEME KAYDI</div><h2>İstatistikler</h2></div></div><div id="stats" class="cards-grid"></div></section>
+<section class="page" id="page-settings"><div class="section-head"><div><div class="eyebrow">SİSTEM YAPILANDIRMASI</div><h2>Ayarlar</h2></div></div><div class="panel settings-panel">
+<label>Görünüm <select id="theme"><option value="blue">Mavi - Mor</option><option value="cyan">Buz Mavisi</option><option value="violet">Menekşe</option></select></label>
+<label class="switchline">Animasyonları azalt <input type="checkbox" id="reducedMotion"></label>
+<label class="switchline">Başlangıç ekranını göster <input type="checkbox" id="showIntro" checked></label>
+<div class="settings-actions"><button class="outline" id="exportBtn">YEDEKLE (JSON)</button><label class="outline file-label">YEDEK GERİ YÜKLE<input type="file" id="importFile" accept="application/json"></label><button class="danger" id="resetBtn">VERİLERİ SIFIRLA</button></div>
+<p class="muted small">Veriler bu cihazın tarayıcısında saklanır. Parmak izi, bulut yedekleme ve gerçek Android bildirimleri bu web sürümünde etkin değildir.</p></div></section>
+</main>
+<footer>SHADOW SYSTEM <span>·</span> SÜRÜM 4.0 · YAPAY ZEKÂ DEVRE DIŞI</footer>
+</div>
+<dialog id="taskDialog"><form method="dialog" id="taskForm"><h3>Yeni görev</h3><input id="taskName" placeholder="Görev adı" maxlength="70" required><select id="taskCategory"><option>Eğitim</option><option>Fiziksel Gelişim</option><option>Kişisel Bakım</option><option>Disiplin</option><option>Zihinsel Denge</option><option>Hobi ve Dinlenme</option></select><div class="dialog-actions"><button class="outline" value="cancel">VAZGEÇ</button><button class="primary" id="saveTask" value="default">EKLE</button></div></form></dialog>
+<dialog id="dungeonDialog"><form method="dialog" id="dungeonForm"><h3>Yeni zindan</h3><input id="dungeonName" placeholder="Hedef adı" maxlength="70" required><textarea id="dungeonStages" placeholder="Aşamaları virgülle ayır (ör. Konuyu seç, Kaynakları bul, Çalışmayı tamamla)" rows="4" required></textarea><select id="dungeonDifficulty"><option>Kolay</option><option selected>Orta</option><option>Zor</option></select><div class="dialog-actions"><button class="outline" value="cancel">VAZGEÇ</button><button class="primary" id="saveDungeon" value="default">OLUŞTUR</button></div></form></dialog>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
